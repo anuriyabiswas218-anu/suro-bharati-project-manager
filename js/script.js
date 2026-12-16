@@ -275,7 +275,7 @@ function statusBadge(status) {
         "In Progress": "in-progress",
         "Under Review": "review",
         "To Do": "todo",
-        "Planning": "todo"
+       
     };
 
     return `<span class="badge ${classes[status] || "todo"}">${escapeHTML(status)}</span>`;
@@ -449,8 +449,9 @@ function renderTasks() {
 
 // Team Rendering
 
-function renderTeam() {
-    $("teamList").innerHTML = members.map(member => {
+function renderTeam() 
+{
+ $("teamList").innerHTML = members.map(member => {
         const assigned = tasks.filter(
             task => task.assignedTo === member.name
         );
@@ -484,6 +485,49 @@ function renderTeam() {
 
     $("totalMembers").textContent = members.length;
 }
+
+// Open and close project form
+$("addProjectBtn").addEventListener("click", () => {
+    $("projectForm").classList.toggle("hidden");
+});
+
+// Add Team Member
+$("addMemberBtn").addEventListener("click", () => {
+    $("addMemberForm").classList.toggle("hidden");
+});
+
+$("cancelAddMember").addEventListener("click", () => {
+    $("addMemberForm").reset();
+    $("addMemberForm").classList.add("hidden");
+});
+
+$("addMemberForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!isAdmin()) return;
+
+    const name = $("memberName").value.trim();
+    const email = $("memberEmail").value.trim();
+    const password = $("memberPassword").value;
+
+    try {
+        await apiRequest("/auth/register", {
+            method: "POST",
+            body: JSON.stringify({ name, email, password })
+        });
+
+        alert("Team member created successfully!");
+
+        $("addMemberForm").reset();
+        $("addMemberForm").classList.add("hidden");
+
+        await loadData();
+
+    } catch (error) {
+        alert(error.message);
+    }
+});
+
 // Dashboard Rendering
 
 function renderDashboard() {
@@ -1121,3 +1165,13 @@ async function startApplication() {
 startApplication();
 
 console.log("Suro Bharati Project Manager initialized.");
+// Show or hide member password
+$("toggleMemberPassword").addEventListener("click", () => {
+    const passwordInput = $("memberPassword");
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+    } else {
+        passwordInput.type = "password";
+    }
+});

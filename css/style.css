@@ -968,3 +968,282 @@ td {
         padding: 30px 25px;
     }
 }
+
+/* Dashboard visual improvements */
+
+:root {
+    --navy: #102747;
+    --blue: #287bd1;
+    --background: #f3f6fb;
+}
+
+body {
+    background: #f3f6fb;
+    color: #26364d;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, #102747, #183b65);
+    box-shadow: 5px 0 24px rgba(15, 35, 65, 0.12);
+}
+
+.logo {
+    padding-bottom: 42px;
+}
+
+.logo h2 {
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+.sidebar nav {
+    gap: 11px;
+}
+
+.sidebar nav a {
+    padding: 14px 16px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+    background: linear-gradient(110deg, #3188e0, #2369ba);
+    box-shadow: 0 5px 14px rgba(20, 100, 190, 0.25);
+}
+
+.main-content {
+    padding: 34px 36px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.page-header p {
+    color: #8996a9;
+}
+
+/* Five dashboard overview cards */
+
+.overview {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    min-height: 135px;
+    padding: 22px 19px;
+    border: 1px solid #e8edf5;
+    border-left: 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(32, 54, 85, 0.055);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #3182ce;
+}
+
+.card:nth-child(2)::before {
+    background: #8b72d6;
+}
+
+.card:nth-child(3)::before {
+    background: #21a477;
+}
+
+.card:nth-child(4)::before {
+    background: #e5a33d;
+}
+
+.card:nth-child(5)::before {
+    background: #e15c68;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(32, 54, 85, 0.10);
+}
+
+.card h3 {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.card small {
+    font-size: 11px;
+}
+
+/* Dashboard panels */
+
+.dashboard-details {
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.content-section {
+    padding: 25px;
+    border: 1px solid #e9eef5;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(32, 54, 85, 0.045);
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    letter-spacing: -0.3px;
+}
+
+/* Task progress */
+
+.status-line {
+    grid-template-columns: 105px minmax(50px, 1fr) 25px;
+    gap: 13px;
+    margin: 20px 0;
+    font-size: 12px;
+}
+
+.track {
+    height: 9px;
+    background: #edf1f6;
+}
+
+.track span {
+    background: linear-gradient(90deg, #287bd1, #55a3ee);
+}
+
+/* Activity timeline */
+
+.activity-item {
+    gap: 13px;
+    padding: 15px 0;
+}
+
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    box-shadow: 0 0 0 4px #eaf3fd;
+}
+
+.activity-item strong {
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+.activity-item small {
+    font-size: 11px;
+}
+
+/* Tables */
+
+th {
+    background: #f5f8fc;
+    color: #52647d;
+    padding: 15px 13px;
+}
+
+td {
+    padding: 15px 13px;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+/* Forms and buttons */
+
+.project-form input,
+.project-form textarea,
+.project-form select,
+.search-bar input,
+.task-filters input,
+.task-filters select {
+    border-radius: 9px;
+    padding: 13px 14px;
+    border-color: #e0e7f0;
+}
+
+.add-btn {
+    border-radius: 9px;
+    padding: 12px 20px;
+    box-shadow: 0 4px 10px rgba(40, 123, 209, 0.15);
+}
+
+.mini-button {
+    border-radius: 7px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+    .overview {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 520px) {
+    .overview {
+        grid-template-columns: 1fr;
+    }
+}
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+}

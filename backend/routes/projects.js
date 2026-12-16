@@ -10,6 +10,12 @@ const Document = require("../models/Document");
 
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
+const allowedStatuses = [
+    "To Do",
+    "In Progress",
+    "Under Review",
+    "Completed"
+];
 
 router.use(authMiddleware);
 
@@ -34,7 +40,11 @@ router.get("/", async (req, res) => {
 router.post("/", adminMiddleware, async (req, res) => {
     try {
         const { name, description, assignedTo, status } = req.body;
-
+if (status && !allowedStatuses.includes(status)) {
+    return res.status(400).json({
+        message: "Invalid project status."
+    });
+}
         if (
             typeof name !== "string" ||
             typeof description !== "string" ||
@@ -81,6 +91,14 @@ router.put("/:id", adminMiddleware, async (req, res) => {
         ];
 
         const data = {};
+        if (
+    req.body.status !== undefined &&
+    !allowedStatuses.includes(req.body.status)
+) {
+    return res.status(400).json({
+        message: "Invalid project status."
+    });
+}
 
         for (const field of allowedFields) {
             if (req.body[field] !== undefined) {

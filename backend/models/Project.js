@@ -19,8 +19,13 @@ const projectSchema = new mongoose.Schema(
         },
         status: {
             type: String,
-            enum: ["Planning", "In Progress", "Completed"],
-            default: "Planning"
+            enum: [
+                "To Do",
+                "In Progress",
+                "Under Review",
+                "Completed"
+            ],
+            default: "To Do"
         }
     },
     {

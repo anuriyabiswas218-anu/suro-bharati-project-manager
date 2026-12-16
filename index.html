@@ -203,12 +203,19 @@
             <!-- Project Management -->
             <section class="content-section" id="projects">
                 <div class="section-heading">
-                    <h2>Project Management</h2>
-                    <span id="projectCountLabel">0 projects</span>
-                </div>
+    <div>
+        <h2>Project Management</h2>
+        <span id="projectCountLabel">0 projects</span>
+    </div>
 
-                <form id="projectForm" class="project-form">
-                    <h3 id="projectFormTitle">Create a project</h3>
+    <button type="button" id="addProjectBtn" class="add-btn admin-only">
+        + Add Project
+    </button>
+</div>
+
+<form id="projectForm" class="project-form hidden">
+
+                  <h3 id="projectFormTitle">Create a project</h3>
                     <input type="hidden" id="projectId">
 
                     <label for="projectName">Project Name</label>
@@ -226,10 +233,11 @@
 
                     <label for="projectStatus">Project Status</label>
                     <select id="projectStatus" required>
-                        <option value="Planning">Planning</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
-                    </select>
+    <option value="To Do">To Do</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Under Review">Under Review</option>
+    <option value="Completed">Completed</option>
+</select>
 
                     <div class="form-actions">
                         <button type="submit" class="add-btn" id="saveProjectBtn">
@@ -346,14 +354,59 @@
             </section>
 
 
-            <!-- Team Members -->
-            <section class="content-section" id="team">
-                <div class="section-heading">
-                    <h2>Team Members</h2>
-                    <span id="totalMembers">0</span>
-                </div>
-                <div id="teamList"></div>
-            </section>
+            
+<!-- Team Members -->
+<section class="content-section" id="team">
+    <div class="section-heading">
+        <div>
+            <h2>Team Members</h2>
+            <span id="totalMembers">0 Members</span>
+        </div>
+
+        <button type="button" id="addMemberBtn"
+                class="add-btn admin-only">
+            + Add Member
+        </button>
+    </div>
+
+    <form id="addMemberForm" class="project-form hidden">
+        <h3>Add New Team Member</h3>
+
+        <label for="memberName">Full Name</label>
+        <input type="text" id="memberName"
+               placeholder="Enter full name" required>
+
+        <label for="memberEmail">Email Address</label>
+        <input type="email" id="memberEmail"
+               placeholder="Enter email address" required>
+
+        <label for="memberPassword">Password</label>
+       <div class="password-wrapper">
+    <input
+        type="password"
+        id="memberPassword"
+        placeholder="Create password"
+        minlength="6"
+        required
+    >
+    <button type="button" id="toggleMemberPassword" class="password-toggle">
+        👁
+    </button>
+</div>
+        <div class="action-row">
+            <button type="submit" class="add-btn">
+                Create Member
+            </button>
+            <button type="button" id="cancelAddMember"
+                    class="cancel-btn">
+                Cancel
+            </button>
+        </div>
+    </form>
+
+    <div id="teamList"></div>
+</section>
+
 
 
             <!-- Team Communication -->
