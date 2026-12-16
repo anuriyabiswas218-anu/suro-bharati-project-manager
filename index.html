@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suro Bharati Project Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Login and Signup -->
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-container">
+
+            <div class="auth-brand">
+                <h1>Suro Bharati</h1>
+                <p>Project Manager</p>
+                <span>Manage projects. Connect teams. Achieve goals.</span>
+            </div>
+
+            <div class="auth-box">
+
+                <div id="loginSection">
+                    <h2>Welcome Back!</h2>
+                    <p>Login to your account</p>
+
+                    <form id="loginForm">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail"
+                               placeholder="Enter your email" required>
+
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword"
+                               placeholder="Enter your password" required>
+
+                        <button type="submit" class="add-btn">
+                            Login
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <a href="#" id="showSignup">Sign Up</a>
+                    </p>
+                </div>
+
+                <div id="signupSection" class="hidden">
+                    <h2>Create Account</h2>
+                    <p>Join Suro Bharati Project Manager</p>
+
+                    <form id="signupForm">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName"
+                               placeholder="Enter your full name" required>
+
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail"
+                               placeholder="Enter your email" required>
+
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword"
+                               placeholder="Create a password" minlength="6" required>
+
+                        <button type="submit" class="add-btn">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already have an account?
+                        <a href="#" id="showLogin">Login</a>
+                    </p>
+                </div>
+
+                <p id="authMessage"></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Main Dashboard -->
+    <div class="dashboard" id="dashboardApp" style="display:none">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Suro Bharati</h2>
+                <p>Project Manager</p>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">
+                    <span>Dashboard</span>
+                </a>
+                <a href="#projects" class="nav-link">
+                    <span>My Projects</span>
+                </a>
+                <a href="#tasks" class="nav-link">
+                    <span>My Tasks</span>
+                </a>
+                <a href="#team" class="nav-link">
+                    <span>Team Members</span>
+                </a>
+                <a href="#communication" class="nav-link">
+                    <span>Team Communication</span>
+                </a>
+                <a href="#documents" class="nav-link">
+                    <span>Documents</span>
+                </a>
+                <a href="#settings" class="nav-link">
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <button type="button" id="logoutBtn" class="cancel-btn">
+                Logout
+            </button>
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header" id="dashboard">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Welcome to Suro Bharati Project Manager!</p>
+                </div>
+                <p id="todayLabel"></p>
+            </header>
+
+
+            <!-- Dashboard Overview -->
+            <section class="overview">
+                <div class="card">
+                    <h3>Total Projects</h3>
+                    <h2 id="totalProjects">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Completed Tasks</h3>
+                    <h2 id="completedTasks">0</h2>
+                    <small id="completedPercent">0% of all tasks</small>
+                </div>
+
+                <div class="card">
+                    <h3>Pending Tasks</h3>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Overdue Tasks</h3>
+                    <h2 id="overdueTasks">0</h2>
+                </div>
+            </section>
+
+
+            <!-- Dashboard Details -->
+            <section class="dashboard-details">
+                <div class="content-section">
+                    <div class="section-heading">
+                        <h2>Task Status Overview</h2>
+                    </div>
+                    <div id="statusOverview"></div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-heading">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div id="recentActivity"></div>
+                </div>
+            </section>
+
+
+            <!-- Recent Projects -->
+            <section class="content-section">
+                <div class="section-heading">
+                    <h2>Recent Projects</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Tasks</th>
+                                <th>Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentProjectsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            <!-- Project Management -->
+            <section class="content-section" id="projects">
+                <div class="section-heading">
+                    <h2>Project Management</h2>
+                    <span id="projectCountLabel">0 projects</span>
+                </div>
+
+                <form id="projectForm" class="project-form">
+                    <h3 id="projectFormTitle">Create a project</h3>
+                    <input type="hidden" id="projectId">
+
+                    <label for="projectName">Project Name</label>
+                    <input type="text" id="projectName"
+                           placeholder="Enter project name" required>
+
+                    <label for="projectDescription">Project Description</label>
+                    <textarea id="projectDescription"
+                              placeholder="Enter project description" required></textarea>
+
+                    <label for="projectAssignedTo">Assign Team Member</label>
+                    <select id="projectAssignedTo" required>
+                        <option value="">Select Team Member</option>
+                    </select>
+
+                    <label for="projectStatus">Project Status</label>
+                    <select id="projectStatus" required>
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <div class="form-actions">
+                        <button type="submit" class="add-btn" id="saveProjectBtn">
+                            Save Project
+                        </button>
+                        <button type="button" class="cancel-btn hidden" id="cancelProjectEdit">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+                <div class="search-bar">
+                    <input type="search" id="projectSearch"
+                           placeholder="Search projects...">
+                </div>
+
+                <div id="projectList">
+                    <p>No projects available yet.</p>
+                </div>
+            </section>
+
+
+            <!-- Task Management -->
+            <section class="content-section" id="tasks">
+                <div class="section-heading">
+                    <h2>Task Management</h2>
+                    <span id="taskCountLabel">0 tasks</span>
+                </div>
+
+                <form id="taskForm" class="project-form">
+                    <h3 id="taskFormTitle">Create and assign a task</h3>
+                    <input type="hidden" id="taskId">
+
+                    <label for="taskName">Task Name</label>
+                    <input type="text" id="taskName"
+                           placeholder="Enter task name" required>
+
+                    <label for="taskDescription">Task Description</label>
+                    <textarea id="taskDescription"
+                              placeholder="Describe the task"></textarea>
+
+                    <label for="taskProject">Select Project</label>
+                    <select id="taskProject" required>
+                        <option value="">Select Project</option>
+                    </select>
+
+                    <label for="assignedTo">Assign To</label>
+                    <select id="assignedTo" required>
+                        <option value="">Select Team Member</option>
+                    </select>
+
+                    <label for="taskStartDate">Start Date</label>
+                    <input type="date" id="taskStartDate" required>
+
+                    <label for="taskDeadline">Deadline</label>
+                    <input type="date" id="taskDeadline" required>
+
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority" required>
+                        <option value="">Select Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                    <label for="taskStatus">Task Status</label>
+                    <select id="taskStatus" required>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <div class="form-actions">
+                        <button type="submit" class="add-btn" id="saveTaskBtn">
+                            Assign Task
+                        </button>
+                        <button type="button" class="cancel-btn hidden" id="cancelTaskEdit">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+                <div class="task-filters">
+                    <input type="search" id="taskSearch"
+                           placeholder="Search tasks...">
+
+                    <select id="taskStatusFilter">
+                        <option value="All">All Tasks</option>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Project</th>
+                                <th>Assigned To</th>
+                                <th>Deadline</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskList"></tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            <!-- Team Members -->
+            <section class="content-section" id="team">
+                <div class="section-heading">
+                    <h2>Team Members</h2>
+                    <span id="totalMembers">0</span>
+                </div>
+                <div id="teamList"></div>
+            </section>
+
+
+            <!-- Team Communication -->
+            <section class="content-section" id="communication">
+                <div class="section-heading">
+                    <h2>Team Communication</h2>
+                </div>
+
+                <form id="updateForm" class="project-form">
+                    <label for="updateProject">Select Project</label>
+                    <select id="updateProject" required>
+                        <option value="">Select Project</option>
+                    </select>
+
+                    <label for="updateAuthor">Your Name</label>
+                    <input type="text" id="updateAuthor"
+                           value="Project Admin" required>
+
+                    <label for="updateMessage">Progress Update</label>
+                    <textarea id="updateMessage"
+                              placeholder="Write your project update..." required></textarea>
+
+                    <button type="submit" class="add-btn">
+                        Post Update
+                    </button>
+                </form>
+
+                <div class="section-heading">
+                    <h3>Recent Updates</h3>
+                </div>
+                <div id="updatesList"></div>
+            </section>
+
+
+            <!-- Document Management -->
+            <section class="content-section" id="documents">
+                <div class="section-heading">
+                    <h2>Project Documents</h2>
+                    <span id="documentCountLabel">0 documents</span>
+                </div>
+
+                <form id="documentForm" class="project-form">
+                    <label for="documentTitle">Document Title</label>
+                    <input type="text" id="documentTitle"
+                           placeholder="Enter document title" required>
+
+                    <label for="documentProject">Select Project</label>
+                    <select id="documentProject" required>
+                        <option value="">Select Project</option>
+                    </select>
+
+                    <label for="documentFile">Choose File</label>
+                    <input type="file" id="documentFile" required>
+
+                    <button type="submit" class="add-btn">
+                        Upload Document
+                    </button>
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Project</th>
+                                <th>Size</th>
+                                <th>Uploaded</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsList"></tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            <!-- Settings -->
+            <section class="content-section" id="settings">
+                <div class="section-heading">
+                    <h2>Settings</h2>
+                </div>
+                <p>Application settings will be managed here.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

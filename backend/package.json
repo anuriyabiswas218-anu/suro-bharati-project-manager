@@ -1,0 +1,22 @@
+
+{
+  "name": "suro-bharati-project-manager",
+  "version": "1.0.0",
+  "description": "Project Management System for Suro Bharati Sangeet Kala Kendra",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.12.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.5",
+    "multer": "^2.5.0"
+  }
+}
