@@ -1,5 +1,6 @@
 
 const dns = require("node:dns");
+
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const express = require("express");
@@ -9,20 +10,21 @@ require("dotenv").config();
 
 const app = express();
 
-const allowedOrigins = process.env.FRONTEND_URL
-    ? [
-        process.env.FRONTEND_URL,
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:5173",
-        "http://localhost:3000"
-    ]
-    : [
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:5173",
-        "http://localhost:3000"
-    ];
+/* =========================================
+   CORS CONFIGURATION
+========================================= */
+
+const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000"
+].filter(Boolean);
 
 app.use(cors({
     origin: (origin, callback) => {
@@ -30,13 +32,24 @@ app.use(cors({
             return callback(null, true);
         }
 
-        return callback(new Error("This origin is not allowed by CORS."));
+        console.error("CORS blocked origin:", origin);
+
+        return callback(
+            new Error("This origin is not allowed by CORS.")
+        );
     }
 }));
 
+/* =========================================
+   MIDDLEWARE
+========================================= */
+
 app.use(express.json({ limit: "1mb" }));
 
-// API Routes
+/* =========================================
+   API ROUTES
+========================================= */
+
 const authRoutes = require("./routes/auth");
 const projectRoutes = require("./routes/projects");
 const taskRoutes = require("./routes/tasks");
@@ -49,16 +62,39 @@ app.use("/api/tasks", taskRoutes);
 app.use("/api/updates", updateRoutes);
 app.use("/api/documents", documentRoutes);
 
-// Home Route
+/* =========================================
+   HOME ROUTE
+========================================= */
+
 app.get("/", (req, res) => {
     res.send("Suro Bharati Project Manager API is running");
 });
 
-// Start Server
+/* =========================================
+   API HEALTH CHECK
+========================================= */
+
+app.get("/api/health", (req, res) => {
+    res.json({
+        success: true,
+        message: "Backend API is running",
+        database:
+            mongoose.connection.readyState === 1
+                ? "Connected"
+                : "Disconnected"
+    });
+});
+
+/* =========================================
+   START SERVER
+========================================= */
+
 async function startServer() {
     try {
         if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
-            throw new Error("MONGO_URI or JWT_SECRET is missing from environment variables.");
+            throw new Error(
+                "MONGO_URI or JWT_SECRET is missing from environment variables."
+            );
         }
 
         await mongoose.connect(process.env.MONGO_URI);
@@ -72,7 +108,11 @@ async function startServer() {
         });
 
     } catch (error) {
-        console.error("Server startup failed:", error.message);
+        console.error(
+            "Server startup failed:",
+            error.message
+        );
+
         process.exit(1);
     }
 }

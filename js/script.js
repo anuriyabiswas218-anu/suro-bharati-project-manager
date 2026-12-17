@@ -1,4 +1,3 @@
-
 const API = "https://suro-bharati-project-manager.onrender.com/api";
 
 let members = [];
@@ -605,7 +604,6 @@ $("projectForm").addEventListener("submit", async event => {
 $("cancelProjectEdit").addEventListener("click", () => {
     resetProjectForm();
 });
-
 /* =========================================
    PROJECT EDIT / DELETE
 ========================================= */
@@ -1271,7 +1269,6 @@ function renderDashboard() {
             </tr>
         `;
 }
-
 /* =========================================
    TEAM COMMUNICATION
 ========================================= */
@@ -1301,6 +1298,17 @@ function renderUpdates() {
                             ? new Date(update.createdAt).toLocaleString()
                             : ""}
                     </small>
+
+                    ${isAdmin() ? `
+                        <div class="update-actions">
+                            <button
+                                class="mini-button danger"
+                                data-update-delete="${escapeHTML(update.id)}">
+                                Delete
+                            </button>
+                        </div>
+                    ` : ""}
+
                 </div>
 
             </div>
@@ -1311,6 +1319,40 @@ function renderUpdates() {
             </div>
         `;
 }
+
+/* =========================================
+   DELETE TEAM UPDATE
+========================================= */
+
+$("updatesList").addEventListener("click", async event => {
+    const deleteButton = event.target.closest(
+        "[data-update-delete]"
+    );
+
+    if (!deleteButton || !isAdmin()) return;
+
+    const id = deleteButton.dataset.updateDelete;
+
+    if (!confirm("Are you sure you want to delete this update?")) {
+        return;
+    }
+
+    deleteButton.disabled = true;
+
+    try {
+        await apiRequest(`/updates/${id}`, {
+            method: "DELETE"
+        });
+
+        alert("Update deleted successfully!");
+
+        await loadData();
+
+    } catch (error) {
+        alert(getErrorMessage(error));
+        deleteButton.disabled = false;
+    }
+});
 
 /* =========================================
    POST TEAM UPDATE
